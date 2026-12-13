@@ -178,7 +178,29 @@
         + (nachricht ? nachricht + '\n\n' : '')
         + 'Viele Grüße\n' + name;
 
-      var mailto = 'mailto:thomaanna79@gmail.com'
+     
+fetch('https://formspree.io/f/xeakggaw', {
+  method: 'POST',
+  body: new FormData(form),
+  headers: {
+    'Accept': 'application/json'
+  }
+})
+.then(function(response) {
+  if (response.ok) {
+    if (success) {
+      success.textContent = 'Vielen Dank! Deine Anfrage ist bei mir eingegangen.';
+      success.classList.add('form__success--visible');
+    }
+    form.reset();
+  } else {
+    alert('Deine Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.');
+  }
+})
+.catch(function() {
+  alert('Verbindungsfehler. Bitte versuche es später erneut.');
+});
+
         + '?subject=' + encodeURIComponent('Katzen-Sitting Anfrage' + (zeitraum ? ' (' + zeitraum + ')' : ''))
         + '&body=' + encodeURIComponent(body);
 
