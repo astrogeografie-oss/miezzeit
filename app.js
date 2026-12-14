@@ -23,7 +23,7 @@
 
   /* ---------- Verfügbarkeits-Kalender ----------
      Ausgebucht bis Ende März 2027, verfügbar ab April 2027. */
-  var BOOKED_UNTIL = new Date(2027, 2, 31); // 31. März 2027 (Monat 0-basiert)
+  var BOOKED_UNTIL = new Date(2027, 1, 19);// 31. März 2027 (Monat 0-basiert)
   var MONTHS_SHOWN = 14;
 
   var today = new Date();
