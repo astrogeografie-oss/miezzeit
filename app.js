@@ -147,65 +147,58 @@
 
   render();
 
-  /* ---------- Anfrage-Formular (mailto) ---------- */
+  /* ---------- Anfrage-Formular (Formspree) ---------- */
   var form = document.getElementById('anfrage');
   var success = document.getElementById('form-success');
 
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var data = new FormData(form);
-      var name = (data.get('name') || '').toString().trim();
-      var email = (data.get('email') || '').toString().trim();
-      var katze = (data.get('katze') || '').toString().trim();
-      var zeitraum = (data.get('zeitraum') || '').toString().trim();
-      var nachricht = (data.get('nachricht') || '').toString().trim();
 
-      if (!name || !email || email.indexOf('@') === -1) {
-        var firstInvalid = form.querySelector('input[name="name"]');
-        if (!name) {
-          firstInvalid.focus();
-          return;
-        }
-        form.querySelector('input[name="email"]').focus();
+      if (!form.checkValidity()) {
+        form.reportValidity();
         return;
       }
 
-      var body = 'Hallo Anna,\n\n'
-        + 'Mein Name: ' + name + '\n'
-        + 'Meine Katze(n): ' + (katze || '–') + '\n'
-        + 'Wunschzeitraum: ' + (zeitraum || '–') + '\n\n'
-        + (nachricht ? nachricht + '\n\n' : '')
-        + 'Viele Grüße\n' + name;
+      var submitButton = form.querySelector('button[type="submit"]');
+      var originalButtonText = submitButton ? submitButton.textContent : '';
 
-     
-fetch('https://formspree.io/f/xeakggaw', {
-  method: 'POST',
-  body: new FormData(form),
-  headers: {
-    'Accept': 'application/json'
-  }
-})
-.then(function(response) {
-  if (response.ok) {
-    if (success) {
-      success.textContent = 'Vielen Dank! Deine Anfrage ist bei mir eingegangen.';
-      success.classList.add('form__success--visible');
-    }
-    form.reset();
-  } else {
-    alert('Deine Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.');
-  }
-})
-.catch(function() {
-  alert('Verbindungsfehler. Bitte versuche es später erneut.');
-});
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Anfrage wird gesendet …';
+      }
+      if (success) {
+        success.textContent = '';
+        success.classList.remove('form__success--visible');
+      }
 
-        + '?subject=' + encodeURIComponent('Katzen-Sitting Anfrage' + (zeitraum ? ' (' + zeitraum + ')' : ''))
-        + '&body=' + encodeURIComponent(body);
-
-      if (success) success.classList.add('form__success--visible');
-      window.location.href = mailto;
+      fetch('https://formspree.io/f/xeakggaw', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Die Anfrage konnte nicht übermittelt werden.');
+          }
+          if (success) {
+            success.textContent = 'Vielen Dank! Deine Anfrage ist bei mir eingegangen. Ich melde mich so bald wie möglich.';
+            success.classList.add('form__success--visible');
+          }
+          form.reset();
+        })
+        .catch(function () {
+          if (success) {
+            success.textContent = 'Leider konnte deine Anfrage gerade nicht gesendet werden. Bitte versuche es erneut oder schreibe direkt an thomaanna79@gmail.com.';
+            success.classList.add('form__success--visible');
+          }
+        })
+        .finally(function () {
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+          }
+        });
     });
   }
 

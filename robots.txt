@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miezzeit.vercel.app/sitemap.xml
