@@ -3,6 +3,15 @@
    Warm cream surfaces, terracotta accent, Boska + Nunito
    ============================================================ */
 
+/* Nunito liegt lokal (SIL Open Font License), damit keine Daten an Google gehen */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('./assets/fonts/nunito-latin-wght-normal.woff2') format('woff2');
+}
+
 :root {
   /* Type scale */
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
@@ -1068,4 +1077,40 @@ button.calendar__day--tight:not(.calendar__day--past):active {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ============ Impressum & Datenschutz ============ */
+
+.legal {
+  max-width: var(--content-default);
+  padding-block: clamp(var(--space-10), 5vw, var(--space-20));
+}
+
+.legal h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-8);
+}
+
+.legal h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-lg);
+  margin-top: var(--space-10);
+  margin-bottom: var(--space-3);
+}
+
+.legal p,
+.legal ul {
+  margin-bottom: var(--space-4);
+}
+
+.legal ul {
+  padding-left: var(--space-5);
+}
+
+.legal a {
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
 }
