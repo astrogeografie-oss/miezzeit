@@ -1114,3 +1114,65 @@ button.calendar__day--tight:not(.calendar__day--past):active {
   color: var(--color-primary);
   overflow-wrap: anywhere;
 }
+
+/* ============ Infoseiten ============ */
+
+.info {
+  max-width: 780px;
+  padding-bottom: clamp(var(--space-12), 6vw, var(--space-24));
+}
+
+.info__media img {
+  width: 100%;
+  max-height: 560px;
+  object-fit: cover;
+}
+
+.info h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-xl);
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-4);
+}
+
+.info h3 {
+  font-size: var(--text-base);
+  font-weight: 800;
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+}
+
+.info > p,
+.info > ul,
+.info > ol {
+  margin-bottom: var(--space-4);
+}
+
+.info > ul,
+.info > ol {
+  padding-left: var(--space-6);
+}
+
+.info li {
+  margin-bottom: var(--space-2);
+}
+
+.info .testimonial {
+  margin-top: var(--space-12);
+}
+
+.info__cta {
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-xl);
+}
+
+.info__cta h2 {
+  margin-top: 0;
+}
+
+.info__cta p {
+  margin-bottom: var(--space-6);
+}
