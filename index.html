@@ -98,7 +98,7 @@
               <span class="hero__free-dot" aria-hidden="true"></span>
               <span><strong>Kurzfristig frei:</strong> 12. Januar bis 15. Februar 2027. <span class="hero__free-cta">Jetzt anfragen</span></span>
             </a>
-            <h1>Deine Katze bleibt zuhause. Ich ziehe bei ihr <em>ein</em>.</h1>
+            <h1><span class="line">Deine Katze bleibt zuhause.</span> <span class="line">Ich ziehe bei ihr <em>ein</em>.</span></h1>
             <p class="hero__lede">
               Du suchst eine zuverlässige Katzensitterin für deinen längeren Urlaub oder
               Auslandsaufenthalt? Während du reist, bleibt für deine Katze alles vertraut:
@@ -131,13 +131,11 @@
         </div>
       </section>
 
-      <!-- Full-bleed Zitat -->
-      <section class="bleed" aria-label="Zitat">
-        <div class="bleed__inner">
-          <img src="./assets/photos/zwei-katzen.jpg" alt="Zwei getigerte Katzen liegen entspannt auf einer Decke im Wohnzimmer" loading="lazy" decoding="async" />
-          <blockquote class="bleed__quote">
-            „Jede Katze bleibt am liebsten in ihrem eigenen Zuhause.“
-          </blockquote>
+      <!-- Zitat -->
+      <section class="quote-band" aria-label="Zitat">
+        <div class="container quote-band__grid">
+          <blockquote>„Jede Katze bleibt am liebsten in ihrem eigenen Zuhause.“</blockquote>
+          <img src="./assets/photos/zwei-katzen.jpg" alt="Zwei getigerte Katzen liegen entspannt auf einer Decke im Wohnzimmer" loading="lazy" decoding="async" width="1280" height="960" />
         </div>
       </section>
 
@@ -204,9 +202,41 @@
         </div>
       </section>
 
-      <div class="container">
-        <p>Mehr über <a href="/langzeit-katzensitting-deutschland.html">Langzeit-Katzensitting und Katzenbetreuung mit Übernachtung in Deutschland</a> erfahren. Oder lies, wie es bei dir abläuft: <a href="/katzensitter-schweiz.html">Katzensitter in der Schweiz</a>, <a href="/katzenbetreuung-ueberwintern.html">Katzenbetreuung beim Überwintern</a> oder <a href="/katzensitter-sabbatical-weltreise.html">Katzensitter für Sabbatical und Weltreise</a>.</p>
-      </div>
+      <!-- Ablauf -->
+      <section class="steps" id="ablauf">
+        <div class="container">
+          <p class="section-kicker">Ablauf</p>
+          <h2 class="section-title">So einfach kommen wir zusammen</h2>
+          <ol class="steps__list" role="list">
+            <li>
+              <h3>Wir lernen uns kennen</h3>
+              <p>Du schreibst mir, und wir telefonieren oder machen einen Videocall. Das kostet dich nichts.</p>
+            </li>
+            <li>
+              <h3>Wir planen in Ruhe</h3>
+              <p>Du sagst mir, wann du weg bist und was deine Katze braucht. Den genauen Preis kennst du vor deiner Zusage.</p>
+            </li>
+            <li>
+              <h3>Ich ziehe ein</h3>
+              <p>Deine Katze bleibt in ihrem Zuhause, und du bekommst jeden Tag Fotos und Videos von ihr.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Reisen -->
+      <section id="reisen">
+        <div class="container">
+          <p class="section-kicker">Deine Reise</p>
+          <h2 class="section-title">Wohin zieht es dich?</h2>
+          <div class="trips trips--four">
+            <a class="trip" href="/langzeit-katzensitting-deutschland.html"><strong>Deutschland</strong><span>Langzeit-Katzensitting und Katzenbetreuung mit Übernachtung.</span><span>Mehr erfahren</span></a>
+            <a class="trip" href="/katzensitter-schweiz.html"><strong>Schweiz</strong><span>Katzensitter in der Schweiz, wenn du länger in die Ferien gehst.</span><span>Mehr erfahren</span></a>
+            <a class="trip" href="/katzenbetreuung-ueberwintern.html"><strong>Überwintern</strong><span>Katzenbetreuung, während du den Winter im Süden verbringst.</span><span>Mehr erfahren</span></a>
+            <a class="trip" href="/katzensitter-sabbatical-weltreise.html"><strong>Sabbatical und Weltreise</strong><span>Katzensitter für deine lange Auszeit.</span><span>Mehr erfahren</span></a>
+          </div>
+        </div>
+      </section>
 
       <!-- Preise -->
       <section class="pricing" id="preise">
@@ -246,9 +276,11 @@
 
       <!-- Kalender -->
       <section id="kalender">
-        <div class="container calendar">
+        <div class="container">
           <p class="section-kicker">Kalender</p>
           <h2 class="section-title">Meine Verfügbarkeit</h2>
+          <div class="calendar__layout">
+          <div>
           <div class="calendar__head">
             <button class="calendar__nav" id="cal-prev" aria-label="Vorheriger Monat">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
@@ -263,12 +295,17 @@
             <span><span class="dot" style="background: var(--color-free)"></span> Verfügbar</span>
             <span><span class="dot" style="background: var(--color-booked)"></span> Ausgebucht</span>
           </div>
+          </div>
+          <div class="calendar__side">
           <p class="calendar__status" id="cal-status">
             <span data-show-until="2027-01-18">Kurzfristig bin ich vom <strong>12. Januar bis 15. Februar 2027</strong> frei.</span>
             Ab <strong>20. Februar 2027</strong> habe ich wieder durchgehend freie Kapazitäten – klicke auf einen freien
             Tag, um deine Anfrage direkt mit dem Wunschtermin vorzubereiten.
           </p>
           <p class="calendar__price-note">Die Betreuung kostet 17–19&nbsp;€ pro Tag, zzgl. Fahrtkosten.</p>
+          <a class="btn btn--primary" href="#kontakt">Wunschtermin anfragen</a>
+          </div>
+          </div>
         </div>
       </section>
 
@@ -322,7 +359,7 @@
               Katze – und abends für ein ausgedehntes Sofa-Kuschelprogramm.
             </p>
             <div class="about__facts">
-              <div><strong>Seit dem 10. Lebensjahr</strong><span>Katzen Erfahrung</span></div>
+              <div><strong>Seit dem 10. Lebensjahr</strong><span>Erfahrung mit Katzen</span></div>
               <div><strong>3,5–5 Wochen</strong><span>typische Aufenthalte, gerne länger</span></div>
               <div><strong>DE · CH · Intl.</strong><span>Einsatzgebiet</span></div>
             </div>
