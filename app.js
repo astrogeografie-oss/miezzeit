@@ -136,6 +136,20 @@
     }
   }
 
+  /* Kalender beim ersten Monat öffnen, in dem noch ein Tag frei ist */
+  function hasFreeDay(year, month) {
+    var days = new Date(year, month + 1, 0).getDate();
+    for (var d = 1; d <= days; d++) {
+      if (statusOf(new Date(year, month, d)) === 'free') return true;
+    }
+    return false;
+  }
+
+  for (var step = 0; step < MONTHS_SHOWN && !hasFreeDay(viewYear, viewMonth); step++) {
+    viewMonth++;
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+  }
+
   if (prevBtn) prevBtn.addEventListener('click', function () {
     viewMonth--;
     if (viewMonth < 0) { viewMonth = 11; viewYear--; }

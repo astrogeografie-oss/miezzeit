@@ -1,5 +1,5 @@
 /* ============================================================
-   Miezzeit — Katzensitting München
+   Miezzeit — Langzeit-Katzensitting
    Warm cream surfaces, terracotta accent, Boska + Nunito
    ============================================================ */
 
@@ -55,6 +55,8 @@
   --color-primary-hover: #93411f;
   --color-primary-active: #7a3517;
   --color-primary-highlight: #f2dccb;
+
+  --color-espresso: #3b2a21;
 
   /* Calendar status colors */
   --color-free: #4a7c3f;
@@ -116,6 +118,17 @@ section {
   font-size: var(--text-xl);
   color: var(--color-text);
   margin-bottom: var(--space-4);
+}
+
+main p a:not([class]),
+main li a:not([class]) {
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+}
+
+main p a:not([class]):hover,
+main li a:not([class]):hover {
+  color: var(--color-primary-hover);
 }
 
 /* ============ Header ============ */
@@ -308,6 +321,10 @@ section {
   margin-bottom: var(--space-5);
 }
 
+.hero h1 .line {
+  display: block;
+}
+
 .hero h1 em {
   font-style: normal;
   color: var(--color-primary);
@@ -340,15 +357,16 @@ section {
 }
 
 .hero__free-cta {
+  white-space: nowrap;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .hero__lede {
-  font-size: var(--text-lg);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
   color: var(--color-text-muted);
-  max-width: 34ch;
+  max-width: 48ch;
   margin-bottom: var(--space-8);
 }
 
@@ -389,6 +407,25 @@ section {
   box-shadow: var(--shadow-lg);
 }
 
+@media (max-width: 899px) {
+  .hero {
+    padding-top: var(--space-5);
+  }
+  .hero__grid {
+    gap: var(--space-8);
+  }
+  .hero__media {
+    order: -1;
+  }
+  .hero__media img {
+    width: 100%;
+    max-height: 420px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+}
+
 .hero__media::before {
   content: '';
   position: absolute;
@@ -398,39 +435,37 @@ section {
   z-index: -1;
 }
 
-/* ============ Full-bleed quote ============ */
+/* ============ Zitat ============ */
 
-.bleed {
-  position: relative;
-  padding: 0;
+.quote-band {
+  background: var(--color-espresso);
+  color: var(--color-text-inverse);
 }
 
-.bleed__inner {
-  position: relative;
-  min-height: clamp(320px, 55vh, 520px);
-  display: flex;
-  align-items: flex-end;
-  isolation: isolate;
+.quote-band__grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
 }
 
-.bleed img {
-  position: absolute;
-  inset: 0;
+@media (min-width: 820px) {
+  .quote-band__grid {
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-16);
+  }
+}
+
+.quote-band img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
+  border-radius: var(--radius-xl);
 }
 
-.bleed__quote {
+.quote-band blockquote {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
   font-weight: 500;
-  color: #fffaf3;
-  max-width: 22ch;
-  padding: var(--space-6);
-  margin-bottom: var(--space-8);
-  text-shadow: 0 1px 12px rgba(46, 37, 32, 0.5);
+  line-height: 1.2;
+  max-width: 16ch;
 }
 
 /* ============ Leistungen ============ */
@@ -479,10 +514,13 @@ section {
 }
 
 .service-list svg {
-  width: 22px;
-  height: 22px;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-highlight);
   color: var(--color-primary);
-  margin-top: 3px;
 }
 
 .service-list h3 {
@@ -495,6 +533,130 @@ section {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   max-width: 48ch;
+}
+
+/* ============ Ablauf ============ */
+
+.steps {
+  background: var(--color-surface-2);
+}
+
+@media (max-width: 819px) {
+  .steps__list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-4);
+  }
+  .steps__list li::before {
+    grid-row: span 2;
+  }
+}
+
+.steps__list {
+  margin-top: var(--space-8);
+  display: grid;
+  gap: var(--space-8);
+  list-style: none;
+  counter-reset: step;
+}
+
+@media (min-width: 820px) {
+  .steps__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-10);
+  }
+}
+
+.steps__list li {
+  counter-increment: step;
+}
+
+.steps__list li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.steps__list h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  margin-bottom: var(--space-2);
+}
+
+.steps__list p {
+  color: var(--color-text-muted);
+  max-width: 36ch;
+}
+
+/* ============ Reise-Karten ============ */
+
+.trips {
+  margin-top: var(--space-8);
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .trips {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 640px) {
+  .trip:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1000px) {
+  .trips--four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.trip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.trip:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.trip strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.trip span {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.trip span:last-child {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-weight: 700;
+  color: var(--color-primary);
 }
 
 /* ============ Preise ============ */
@@ -540,13 +702,15 @@ section {
 }
 
 .price-card__price {
-  font-size: var(--text-xl);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  font-weight: 500;
   color: var(--color-text);
   line-height: 1.1;
 }
 
 .price-card__unit {
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-text-muted);
@@ -583,18 +747,40 @@ section {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-5) var(--space-10);
+}
+
+@media (min-width: 820px) {
+  .pricing__note {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .pricing__note strong {
+  display: block;
   color: var(--color-text);
 }
 
 /* ============ Kalender ============ */
 
-.calendar {
-  max-width: var(--content-default);
-  margin-inline: auto;
+.calendar__layout {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .calendar__layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-16);
+    align-items: center;
+  }
+}
+
+.calendar__side {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
 }
 
 .calendar__head {
@@ -753,12 +939,11 @@ button.calendar__day--tight:not(.calendar__day--past):active {
 }
 
 .calendar__status {
-  margin-top: var(--space-5);
-  padding: var(--space-4) var(--space-5);
-  background: var(--color-surface-2);
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
   color: var(--color-text-muted);
+}
+
+.calendar__price-note {
+  font-weight: 700;
 }
 
 .calendar__status strong {
@@ -785,21 +970,29 @@ button.calendar__day--tight:not(.calendar__day--past):active {
   box-shadow: var(--shadow-lg);
 }
 
-.about__text p {
+.about__text p:not(.section-kicker) {
   color: var(--color-text-muted);
   margin-bottom: var(--space-4);
   max-width: 55ch;
 }
 
 .about__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-8);
+  display: grid;
+  gap: var(--space-5) var(--space-6);
   margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-divider);
+}
+
+@media (min-width: 640px) {
+  .about__facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .about__facts div {
   display: grid;
+  align-content: start;
   gap: 2px;
 }
 
@@ -821,7 +1014,7 @@ button.calendar__day--tight:not(.calendar__day--past):active {
 /* ============ Kontakt ============ */
 
 .contact {
-  background: var(--color-surface-2);
+  background: var(--color-bg);
 }
 
 .contact__grid {
@@ -836,7 +1029,7 @@ button.calendar__day--tight:not(.calendar__day--past):active {
   }
 }
 
-.contact__info p {
+.contact__info p:not(.section-kicker) {
   color: var(--color-text-muted);
   margin-bottom: var(--space-4);
   max-width: 45ch;
@@ -891,11 +1084,14 @@ button.calendar__day--tight:not(.calendar__day--past):active {
   gap: var(--space-5);
 }
 
+.form__row {
+  display: grid;
+  gap: var(--space-5);
+}
+
 @media (min-width: 640px) {
   .form__row {
-    display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-5);
   }
 }
 
@@ -958,9 +1154,8 @@ button.calendar__day--tight:not(.calendar__day--past):active {
 /* ============ Footer ============ */
 
 .site-footer {
-  border-top: 1px solid var(--color-divider);
   padding-block: var(--space-10);
-  background: var(--color-bg);
+  background: var(--color-espresso);
 }
 
 .site-footer__inner {
@@ -973,7 +1168,7 @@ button.calendar__day--tight:not(.calendar__day--past):active {
 
 .site-footer p {
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  color: #e3d3c3;
 }
 
 .site-footer nav ul {
@@ -986,12 +1181,12 @@ button.calendar__day--tight:not(.calendar__day--past):active {
 .site-footer a {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: #e3d3c3;
   text-decoration: none;
 }
 
 .site-footer a:hover {
-  color: var(--color-primary);
+  color: #fff;
 }
 
 /* ============ Galerie ============ */
@@ -1014,7 +1209,6 @@ button.calendar__day--tight:not(.calendar__day--past):active {
     gap: var(--space-4);
   }
   .gallery__item--wide {
-    grid-column: span 2;
     grid-row: span 2;
   }
 }
@@ -1028,14 +1222,17 @@ button.calendar__day--tight:not(.calendar__day--past):active {
 .gallery__item img {
   width: 100%;
   height: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1;
   object-fit: cover;
   transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.gallery__item--wide {
+  grid-column: span 2;
+}
+
 .gallery__item--wide img {
-  aspect-ratio: auto;
-  min-height: 100%;
+  object-position: 50% 0;
 }
 
 @media (hover: hover) {
@@ -1084,8 +1281,14 @@ button.calendar__day--tight:not(.calendar__day--past):active {
   max-width: 60ch;
 }
 
+.testimonial--featured {
+  background: var(--color-primary-highlight);
+  border-color: transparent;
+}
+
 .testimonial--featured p {
   font-size: var(--text-lg);
+  max-width: none;
 }
 
 .testimonial footer {
@@ -1192,6 +1395,56 @@ button.calendar__day--tight:not(.calendar__day--past):active {
 
 .info .testimonial {
   margin-top: var(--space-12);
+}
+
+.info__checks {
+  display: grid;
+  gap: var(--space-3) var(--space-8);
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .info__checks {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.info .info__checks {
+  padding-left: 0;
+}
+
+.info .info__checks li {
+  margin-bottom: 0;
+  padding-left: 1.75rem;
+  position: relative;
+}
+
+.info__checks li::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 0.35em;
+  width: 0.45em;
+  height: 0.8em;
+  border: solid var(--color-free);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.info__box {
+  margin-block: var(--space-12);
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-xl);
+}
+
+.info__box h2 {
+  margin-top: 0;
+}
+
+.info__box p + p {
+  margin-top: var(--space-4);
 }
 
 .info__cta {
