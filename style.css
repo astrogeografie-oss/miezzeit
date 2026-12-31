@@ -313,6 +313,38 @@ section {
   color: var(--color-primary);
 }
 
+.hero__free {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-free-soft);
+  border: 1px solid var(--color-free);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  text-decoration: none;
+}
+
+.hero__free[hidden] {
+  display: none;
+}
+
+.hero__free-dot {
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--color-free);
+}
+
+.hero__free-cta {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .hero__lede {
   font-size: var(--text-lg);
   color: var(--color-text-muted);

@@ -22,8 +22,9 @@
   }
 
   /* ---------- Verfügbarkeits-Kalender ----------
-     Ausgebucht bis Ende März 2027, verfügbar ab April 2027. */
-  var BOOKED_UNTIL = new Date(2027, 1, 19);// 31. März 2027 (Monat 0-basiert)
+     Ausgebucht bis einschließlich BOOKED_UNTIL, dazwischen frei im FREE_WINDOW. */
+  var BOOKED_UNTIL = new Date(2027, 1, 19); // 19. Februar 2027 (Monat 0-basiert)
+  var FREE_WINDOW = { from: new Date(2027, 0, 12), to: new Date(2027, 1, 15) };
   var MONTHS_SHOWN = 14;
 
   var today = new Date();
@@ -52,6 +53,7 @@
 
   function statusOf(date) {
     if (date < today) return 'past';
+    if (date >= FREE_WINDOW.from && date <= FREE_WINDOW.to) return 'free';
     if (date <= BOOKED_UNTIL) return 'booked';
     return 'free';
   }
@@ -146,6 +148,20 @@
   });
 
   render();
+
+  /* ---------- Hinweis auf freie Zeit ----------
+     data-show-until: letzter Tag, an dem der Hinweis erscheint (JJJJ-MM-TT). */
+  document.querySelectorAll('[data-show-until]').forEach(function (el) {
+    var p = el.getAttribute('data-show-until').split('-');
+    if (today > new Date(p[0], p[1] - 1, p[2])) el.hidden = true;
+  });
+
+  document.querySelectorAll('[data-zeitraum]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var zeitraum = document.getElementById('zeitraum');
+      if (zeitraum) zeitraum.value = el.getAttribute('data-zeitraum');
+    });
+  });
 
   /* ---------- Anfrage-Formular (Formspree) ---------- */
   var form = document.getElementById('anfrage');
