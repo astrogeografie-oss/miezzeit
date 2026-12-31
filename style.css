@@ -292,6 +292,13 @@ main li a:not([class]):hover {
 .btn--small {
   min-height: 40px;
   padding: var(--space-2) var(--space-5);
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .site-header .btn--small {
+    padding-inline: var(--space-4);
+  }
 }
 
 /* ============ Hero ============ */
